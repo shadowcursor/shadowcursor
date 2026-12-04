@@ -126,7 +126,7 @@ Where the others are the better choice: built-in computer use needs nothing extr
 
 ## Privacy and permissions
 
-ShadowCursor runs locally. An agent sees only the windows it works in, and only the agent you connected sees them. On the Mac it needs Accessibility and Screen Recording, which you grant in System Settings. The app talks to shadowcursor.com for the trial, the subscription and updates, and, only when you turn on web connections, to relay calls from Claude or ChatGPT in the browser. Neither the app nor the website uses analytics or tracking. Details: [docs/privacy.md](docs/privacy.md) and the [privacy policy](https://shadowcursor.com/privacy/).
+ShadowCursor runs locally. An agent sees only the windows it works in, and only the agent you connected sees them. On the Mac it needs Accessibility and Screen Recording, which you grant in System Settings. The app talks to shadowcursor.com for the trial, the subscription and updates, and, only when you turn on web connections, to relay calls from Claude or ChatGPT in the browser. The app has no analytics, tracking or crash reporting. The website sets no cookies and loads nothing from third parties; it only counts page visits and downloads per day and source, with nothing stored about the visitor. Details: [docs/privacy.md](docs/privacy.md) and the [privacy policy](https://shadowcursor.com/privacy/).
 
 An agent with ShadowCursor can do what you can do in your apps. Content on screen can try to steer it (prompt injection), so give it tasks you would hand to an assistant and watch what it does in sensitive apps.
 

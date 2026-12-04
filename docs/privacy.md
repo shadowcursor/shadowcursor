@@ -10,7 +10,7 @@ The app contacts shadowcursor.com for:
 - **Updates:** the signed update feed and the download.
 - **Web bridge**, only while you turn it on: calls from Claude or ChatGPT in the browser and their results, passed through in memory and not stored. See [web-bridge.md](web-bridge.md).
 
-There is no analytics, tracking or crash reporting in the app. The website sets no cookies and loads nothing from third-party servers. Payments run through Stripe Checkout; ShadowCursor never sees card data. The full [privacy policy](https://shadowcursor.com/privacy/) covers data collection, use, retention and your rights.
+There is no analytics, tracking or crash reporting in the app. The website sets no cookies and loads nothing from third-party servers. It counts page visits and downloads per day, page and source (the referring site's name, a `utm_source` value or an AI assistant fetching the page), and stores nothing about the visitor. Payments run through Stripe Checkout; ShadowCursor never sees card data. The full [privacy policy](https://shadowcursor.com/privacy/) covers data collection, use, retention and your rights.
 
 ## Permissions on the Mac
 

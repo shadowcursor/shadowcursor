@@ -41,4 +41,6 @@ Menu names in Claude and ChatGPT change from time to time; the app shows the cur
 ## Technical details
 
 - Endpoint: `https://shadowcursor.com/mcp`, Streamable HTTP. An `initialize` request opens a session (`Mcp-Session-Id`). Long tool calls answer as an event stream kept open until the result arrives.
+- Protocol versions 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05; a client that asks for another version gets the newest. A call to an unknown tool answers with error -32602.
+- A web session gets the same 14 tools with titles and read-only and destructive hints ([tools.md](tools.md#titles-and-hints)), and its own server instructions: if a page asks to verify that a human is present, the AI stops and asks the user to complete that step. The instructions also tell it to ask before sending messages, purchases or other irreversible actions the user did not request.
 - OAuth discovery: `https://shadowcursor.com/.well-known/oauth-protected-resource` and `https://shadowcursor.com/.well-known/oauth-authorization-server`, with dynamic client registration and public clients.

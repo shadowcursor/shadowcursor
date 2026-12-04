@@ -28,6 +28,16 @@ Every action ends by returning the window's new state, screenshot and accessibil
 | `select_menu_item` | `path` | Chooses an item from the app's menu bar by path, such as `File > Export…` or `Format > Font > Bold`, while the app stays in the background. |
 | `paste` | `text` | Inserts plain text at the selection through accessibility, without reading or writing the system clipboard. Needs a field with writable selected text. |
 
+## Titles and hints
+
+Every tool has a `title` (such as "List apps" or "Type text") and MCP annotations, so clients that ask before each action can tell reading from acting:
+
+- **Read-only** (`readOnlyHint: true`, `openWorldHint: false`): `list_apps`, `get_app_state`.
+- **Destructive** (`destructiveHint: true`): `click`, `drag`, `type_text`, `press_key`, `set_value`, `paste`, `select_menu_item`, `perform_secondary_action`. A click on Delete or Send, or typing over a selection, can change or remove data in the app.
+- **Not destructive, not read-only**: `launch_app`, `hover`, `scroll`, `select_text`.
+
+All tools except the two read-only ones have `openWorldHint: true`, because they act in apps that may reach outside the computer.
+
 ## The agent's clipboard
 
 Command-C, X and V and the standard Copy, Cut and Paste menu commands use the agent's private text clipboard when the selection is accessible, and fail when it is not. They never read or change your clipboard. App-specific Copy buttons, custom shortcuts and automatic clipboard writes by an app are not virtualized.

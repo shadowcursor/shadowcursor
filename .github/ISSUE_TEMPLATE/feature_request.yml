@@ -1,0 +1,24 @@
+name: Feature request
+description: An app, client or capability ShadowCursor should support.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What should an agent be able to do?
+      description: The task, the app it happens in and the AI client you use.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What happens today
+      description: Where it stops or what you do instead.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS
+        - Windows (beta)
+        - Both

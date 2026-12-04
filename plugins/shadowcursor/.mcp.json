@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shadowcursor": {
+      "type": "http",
+      "url": "https://shadowcursor.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "shadowcursor",
+  "displayName": "ShadowCursor",
+  "version": "1.0.0",
+  "description": "Operate desktop apps on your Mac or Windows PC with your own cursor, keyboard and clipboard, in background windows. A skill for the ShadowCursor tools plus its web connector.",
+  "author": {
+    "name": "ShadowCursor",
+    "email": "hello@shadowcursor.com",
+    "url": "https://shadowcursor.com/"
+  },
+  "homepage": "https://shadowcursor.com/",
+  "repository": "https://github.com/shadowcursor/shadowcursor",
+  "keywords": ["computer-use", "desktop-automation", "macos", "windows", "gui", "accessibility"],
+  "icon": "./logo.png",
+  "documentationUrl": "https://github.com/shadowcursor/shadowcursor#readme",
+  "supportUrl": "https://github.com/shadowcursor/shadowcursor/issues",
+  "privacyPolicyUrl": "https://shadowcursor.com/privacy/",
+  "termsOfServiceUrl": "https://shadowcursor.com/terms/"
+}

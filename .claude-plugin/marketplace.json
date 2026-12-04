@@ -1,0 +1,15 @@
+{
+  "name": "shadowcursor",
+  "description": "ShadowCursor's Claude plugin: operate desktop apps with your own cursor, keyboard and clipboard.",
+  "owner": {
+    "name": "ShadowCursor",
+    "email": "hello@shadowcursor.com"
+  },
+  "plugins": [
+    {
+      "name": "shadowcursor",
+      "source": "./plugins/shadowcursor",
+      "description": "Operate desktop apps on your Mac or Windows PC with ShadowCursor: a skill for its tools plus its web connector."
+    }
+  ]
+}

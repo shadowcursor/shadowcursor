@@ -1,0 +1,141 @@
+# ShadowCursor
+
+ShadowCursor is a Mac app (Windows version in beta) that gives AI agents their own cursor, keyboard and clipboard, so they operate your apps in background windows, several agents at once. It is a local MCP server for Claude Code, Codex, Cursor, VS Code and any MCP client, and it connects Claude and ChatGPT in the browser through a remote MCP endpoint.
+
+[![Real recording: you minimize your note, and behind it four agents are already at work, each with its own cursor](media/demo.gif)](https://shadowcursor.com/media/hero.mp4)
+
+*Real recording, not a mockup. Four agents work at the same time: one fills a spreadsheet, one adds calendar events, one looks up an article in Safari, one signs a document in Preview. [Watch it as video](https://shadowcursor.com/media/hero.mp4).*
+
+**[Download](https://shadowcursor.com/download/)** · 7 days free, no card needed · [shadowcursor.com](https://shadowcursor.com/)
+
+This repository holds the documentation, the issue tracker and the listing metadata for ShadowCursor. The app itself is closed source and is downloaded from [shadowcursor.com/download](https://shadowcursor.com/download/).
+
+## What every agent gets
+
+- **Its own cursor**, drawn on screen in its color with a name tag, so you see which agent is doing what.
+- **Its own keyboard.** What an agent types arrives in its window and nowhere else.
+- **Its own clipboard.** Copy and paste inside an agent's work never touch your clipboard or another agent's.
+- **Its own windows.** It works in background windows, also when your windows cover them. Screenshots show only the window it works in.
+- **Human motion.** Curved pointer paths with natural speed and typing at about 200 words per minute with a human rhythm, so hover menus (in Safari), sliders, signature fields and date pickers react as they do to a person. An agent can draw a real pen stroke, for example to sign a PDF in Preview.
+
+Several agents can work at the same time, each with its own cursor. Input goes to one app and one window only.
+
+## Requirements
+
+- **Mac:** macOS 15 Sequoia or later.
+- **Windows (beta):** Windows 10 (version 1903 or later) or Windows 11, x64 or ARM64.
+- An internet connection to start the trial and to check the subscription. ShadowCursor itself runs on your computer.
+
+## Install
+
+**Mac**
+
+1. Download the DMG from [shadowcursor.com/download](https://shadowcursor.com/download/). It is signed and notarized.
+2. Open the DMG, drag ShadowCursor into Applications and open it from there.
+3. Allow the two macOS permissions the setup asks for: Accessibility (to click, type and scroll in apps) and Screen Recording (to see the windows the agent works in). If macOS later asks whether ShadowCursor may bypass the private window picker, choose Allow.
+4. Click **Connect automatically** (see below).
+
+With Homebrew: `brew install --cask shadowcursor/tap/shadowcursor`
+
+**Windows (beta)**
+
+1. Download the ZIP for x64 or ARM from [shadowcursor.com/download](https://shadowcursor.com/download/).
+2. Right-click the ZIP, choose "Extract All" and open `shadowcursorw.exe` in the extracted folder. The beta is not code-signed yet, so SmartScreen asks once: click "More info", then "Run anyway".
+3. Choose **Install for me**. No administrator rights are needed, and Windows has no permission switch to grant.
+
+ShadowCursor updates itself from signed update feeds.
+
+## Connect your AI
+
+**Automatically.** The setup window finds Claude Code, Claude Desktop, Codex, Cursor and VS Code and adds ShadowCursor to each one it finds with one click. It adds a single MCP server named `shadowcursor` and changes nothing else in their settings; a backup of every changed file is kept. Start a new session of your agent afterwards so it loads the tools.
+
+**By hand.** For any other client that starts MCP servers over stdio (opencode, Gemini CLI, Zed, GitHub Copilot CLI and others), open ShadowCursor and choose **Set up manually**. It shows the exact command for this computer to paste into your client. [docs/connect.md](docs/connect.md) lists the entry for each client.
+
+**Claude and ChatGPT in the browser.** See [the web bridge](#claude-and-chatgpt-in-the-browser) below.
+
+**Claude plugin.** The [ShadowCursor plugin](plugins/shadowcursor) adds a skill that teaches Claude how to work with the tools, plus the web connector. In Claude Code:
+
+```
+/plugin install shadowcursor --marketplace shadowcursor/shadowcursor
+```
+
+Then try a first task in a new session, for example:
+
+> Use ShadowCursor to open the calendar and add a meeting tomorrow at 10.
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `list_apps` | Lists running apps and their windows, and marks the app you are working in. |
+| `launch_app` | Starts an app, or opens a file or URL with it, in the background. |
+| `get_app_state` | Screenshot of one window plus its accessibility elements with indexes. |
+| `click` | Clicks an element or a pixel: left, right or middle, single to triple, with modifier keys, long press, or a menu item to choose. |
+| `hover` | Moves the agent's cursor over an element to reveal hover menus or tooltips. |
+| `drag` | Presses, moves and releases: sliders, canvases, selections, reordering, pen strokes such as signatures. |
+| `scroll` | Scrolls at an element, a pixel or the window center. |
+| `type_text` | Types text into the focused element. |
+| `press_key` | Presses a key or a chord such as `cmd+s`. |
+| `set_value` | Sets a field, slider, stepper, checkbox, switch or dropdown directly. |
+| `select_text` | Selects text in an editable element, or puts the caret before or after it. |
+| `perform_secondary_action` | Runs an accessibility action of an element, such as ShowMenu, Increment or Confirm. |
+| `select_menu_item` | Chooses an item from the app's menu bar by path, such as `File > Export…`, while the app stays in the background. |
+| `paste` | Inserts plain text at the selection without using the system clipboard. |
+
+Every action returns the window's new state (screenshot and elements), so the agent sees the result without another call. Details and parameters: [docs/tools.md](docs/tools.md).
+
+## Claude and ChatGPT in the browser
+
+claude.ai and ChatGPT cannot start local programs, so they connect to the remote MCP endpoint `https://shadowcursor.com/mcp`, which relays to the ShadowCursor app on your computer.
+
+1. In ShadowCursor, open **Claude or ChatGPT online** and turn on web connections. The app shows a connection code (valid 10 minutes, single use).
+2. In Claude, add a custom connector under Customize > Connectors with the URL `https://shadowcursor.com/mcp`. In ChatGPT, add a custom MCP server under Plugins with the same URL and OAuth.
+3. Claude or ChatGPT opens a page on shadowcursor.com. Enter the code there.
+
+The app lists each connection with a Disconnect button. Your computer must be on with ShadowCursor running. Tool calls and results pass through shadowcursor.com in memory only and are not stored. Which Claude and ChatGPT plans allow custom connectors, and how it works: [docs/web-bridge.md](docs/web-bridge.md).
+
+## Pricing
+
+7 days free with all features, no card needed. Then $12.99 per month or $69.99 per year (EUR 12.99 or EUR 69.99 in Germany), taxes included. One subscription covers up to 3 computers and any number of agents. There is no free tier.
+
+## How it compares
+
+Claude and Codex have their own computer use, and there are good open-source drivers. ShadowCursor is not the only way to let an agent use your apps; this is where it differs. Short version below, sources in [docs/comparison.md](docs/comparison.md).
+
+| | ShadowCursor | Claude computer use | Codex computer use | Cua Driver, Peekaboo |
+| --- | --- | --- | --- | --- |
+| Clients | Any MCP client, plus claude.ai and ChatGPT in the browser | Claude Desktop, Cowork, Claude Code CLI | Codex and ChatGPT desktop app | Any MCP client |
+| Background on the Mac | Yes | Desktop and Cowork: yes. Claude Code CLI: hides other apps while it works | Yes | Cua Driver: yes. Peekaboo: some actions need foreground consent |
+| Several agents at once | Yes, each with its own cursor, keyboard and clipboard | Claude Code CLI: one session at a time | Not documented | Cua Driver: own cursor per session, shared keyboard and focus |
+| Own clipboard per agent | Yes | Not documented | Not documented | Cua Driver: no, it writes the system clipboard |
+| Windows | Beta, background windows | Claude Desktop (research preview) | Takes over the pointer and foreground | Cua Driver: yes |
+| Price | $12.99/month or $69.99/year | Included in Claude plans that offer it | Included in ChatGPT plans that offer it | Free, MIT license |
+
+Where the others are the better choice: built-in computer use needs nothing extra if your plan and client have it; Cua Driver and Peekaboo are free, open source and scriptable; Cua Driver can use inactive Chrome tabs.
+
+## Limits
+
+- Minimized and hidden windows cannot be seen or operated.
+- System drag and drop of files, tabs or text follows the real mouse, so ShadowCursor cancels such drags instead of dropping. Sliders, canvases, selection rectangles and signatures work.
+- Hover without a pressed button works in Safari and many native views, not in Chrome or Electron apps.
+- An agent cannot use a background tab of your browser window; it opens a window of its own.
+- When an agent works in the app you are typing in, it waits for your pauses.
+- Code editors such as VS Code do not expose their text through accessibility; agents read them from the screenshot.
+- LibreOffice ignores posted clicks (menus and keyboard work).
+- The Windows beta has its own list of limits in [docs/windows.md](docs/windows.md).
+
+## Privacy and permissions
+
+ShadowCursor runs locally. An agent sees only the windows it works in, and only the agent you connected sees them. On the Mac it needs Accessibility and Screen Recording, which you grant in System Settings. The app talks to shadowcursor.com for the trial, the subscription and updates, and, only when you turn on web connections, to relay calls from Claude or ChatGPT in the browser. Neither the app nor the website uses analytics or tracking. Details: [docs/privacy.md](docs/privacy.md) and the [privacy policy](https://shadowcursor.com/privacy/).
+
+An agent with ShadowCursor can do what you can do in your apps. Content on screen can try to steer it (prompt injection), so give it tasks you would hand to an assistant and watch what it does in sensitive apps.
+
+## Support
+
+- Bugs and feature requests: [open an issue](https://github.com/shadowcursor/shadowcursor/issues/new/choose).
+- Everything else, including billing: hello@shadowcursor.com
+- Security reports: see [SECURITY.md](SECURITY.md).
+
+## License
+
+The ShadowCursor app is proprietary software under its [terms](https://shadowcursor.com/terms/). The files in this repository may be used and shared to install, configure, document or list ShadowCursor; see [LICENSE](LICENSE).

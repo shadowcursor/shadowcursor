@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in ShadowCursor does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Do not post license keys, connection codes or screenshots with private content. Security problems go to hello@shadowcursor.com instead (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: ShadowCursor version
+      description: Shown in the app's setup window and in the menu bar item.
+      placeholder: "1.1.17"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS
+        - Windows (beta)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS version
+      placeholder: "macOS 26.1 or Windows 11 24H2"
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: AI client
+      description: Which agent called ShadowCursor.
+      placeholder: "Claude Code, Codex, Cursor, VS Code, claude.ai, ChatGPT, ..."
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: App the agent worked in
+      placeholder: "Safari, Numbers, Excel, Preview, ..."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The task you gave, the tool call that failed (name and arguments if you have them) and what it returned.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true

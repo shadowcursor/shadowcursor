@@ -96,7 +96,7 @@ The app lists each connection with a Disconnect button. Your computer must be on
 
 ## Pricing
 
-7 days free with all features, no card needed. Then $12.99 per month or $69.99 per year (EUR 12.99 or EUR 69.99 in Germany), taxes included. One subscription covers up to 3 computers and any number of agents. There is no free tier.
+7 days free with all features, no card needed. Then $14.99 per month or $69.99 per year (EUR 14.99 or EUR 69.99 in Germany), taxes included. One subscription covers up to 3 computers and any number of agents. There is no free tier.
 
 ## How it compares
 
@@ -109,7 +109,7 @@ Claude and Codex have their own computer use, and there are good open-source dri
 | Several agents at once | Yes, each with its own cursor, keyboard and clipboard | Claude Code CLI: one session at a time | Not documented | Cua Driver: own cursor per session, shared keyboard and focus |
 | Own clipboard per agent | Yes | Not documented | Not documented | Cua Driver: no, it writes the system clipboard |
 | Windows | Beta, background windows | Claude Desktop | Takes over the pointer and foreground | Cua Driver: yes |
-| Price | $12.99/month or $69.99/year | Included in Claude plans that offer it | Included in ChatGPT plans that offer it | Free, MIT license |
+| Price | $14.99/month or $69.99/year | Included in Claude plans that offer it | Included in ChatGPT plans that offer it | Free, MIT license |
 
 Where the others are the better choice: built-in computer use needs nothing extra if your plan and client have it; Cua Driver and Peekaboo are free, open source and scriptable; Cua Driver can use inactive Chrome tabs.
 

@@ -6,7 +6,7 @@ TandemClick is a desktop app, not a package. The MCP server is part of the app, 
 
 TandemClick needs macOS 15 or later, or Windows 10 (1903 or later) or 11 (beta). Ask the user to:
 
-1. Download TandemClick from https://tandemclick.com/download/ and install it (Mac: drag it into Applications and open it from there; Windows: extract the ZIP, open `shadowcursorw.exe` and choose Install for me).
+1. Download TandemClick from https://tandemclick.com/download/ and install it (Mac: drag it into Applications and open it from there; Windows: extract the ZIP, open `TandemClick.exe` and choose Install for me).
 2. On the Mac, allow Accessibility and Screen Recording when the setup asks.
 3. Start the 7 day trial in the app (no card needed).
 

@@ -40,7 +40,7 @@ With Homebrew: `brew install --cask tandemclick/tap/tandemclick`
 **Windows (beta)**
 
 1. Download the ZIP for x64 or ARM from [tandemclick.com/download](https://tandemclick.com/download/).
-2. Right-click the ZIP, choose "Extract All" and open `shadowcursorw.exe` in the extracted folder. The beta is not code-signed yet, so SmartScreen asks once: click "More info", then "Run anyway".
+2. Right-click the ZIP, choose "Extract All" and open `TandemClick.exe` in the extracted folder. The beta is not code-signed yet, so SmartScreen asks once: click "More info", then "Run anyway".
 3. Choose **Install for me**. No administrator rights are needed, and Windows has no permission switch to grant.
 
 TandemClick updates itself from signed update feeds.

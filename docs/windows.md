@@ -5,7 +5,7 @@ Windows 10 (version 1903 or later) and Windows 11, x64 and ARM64. Same tools as 
 ## Install
 
 1. Download the ZIP for your PC from [tandemclick.com/download](https://tandemclick.com/download/).
-2. Right-click it, choose "Extract All", and open `shadowcursorw.exe` in the extracted folder. If your browser warns about the download, choose "Keep". The beta is not code-signed yet, so Windows SmartScreen asks once: "More info", then "Run anyway".
+2. Right-click it, choose "Extract All", and open `TandemClick.exe` in the extracted folder. If your browser warns about the download, choose "Keep". The beta is not code-signed yet, so Windows SmartScreen asks once: "More info", then "Run anyway".
 3. Choose **Install for me**. No administrator rights are needed.
 4. Click **Connect automatically** to add TandemClick to Claude Code, Claude Desktop, Codex, Cursor and VS Code where installed, or **Set up by hand** for the entry to copy.
 

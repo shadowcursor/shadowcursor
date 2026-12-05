@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tandemclick": {
+      "type": "http",
+      "url": "https://tandemclick.com/mcp"
+    }
+  }
+}

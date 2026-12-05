@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Billing, licenses and other questions
-    url: mailto:hello@shadowcursor.com
-    about: Write to hello@shadowcursor.com. Please do not post license keys in issues.
+    url: mailto:hello@tandemclick.com
+    about: Write to hello@tandemclick.com. Please do not post license keys in issues.
   - name: Security report
-    url: https://github.com/shadowcursor/shadowcursor/blob/main/SECURITY.md
+    url: https://github.com/tandemclick/tandemclick/blob/main/SECURITY.md
     about: Report security problems privately by email, not as an issue.

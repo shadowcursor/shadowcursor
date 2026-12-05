@@ -1,15 +1,15 @@
 name: Bug report
-description: Something in ShadowCursor does not work as described.
+description: Something in TandemClick does not work as described.
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report. Do not post license keys, connection codes or screenshots with private content. Security problems go to hello@shadowcursor.com instead (see SECURITY.md).
+        Thanks for the report. Do not post license keys, connection codes or screenshots with private content. Security problems go to hello@tandemclick.com instead (see SECURITY.md).
   - type: input
     id: version
     attributes:
-      label: ShadowCursor version
+      label: TandemClick version
       description: Shown in the app's setup window and in the menu bar item.
       placeholder: "1.1.17"
     validations:
@@ -34,7 +34,7 @@ body:
     id: client
     attributes:
       label: AI client
-      description: Which agent called ShadowCursor.
+      description: Which agent called TandemClick.
       placeholder: "Claude Code, Codex, Cursor, VS Code, claude.ai, ChatGPT, ..."
     validations:
       required: true

@@ -1,6 +1,6 @@
 # Tools
 
-ShadowCursor exposes 14 MCP tools, the same on the Mac and on Windows and the same through the web bridge. Every tool takes `app` (app name, bundle id or process id from `list_apps`). Most take an optional `window_id`; without it they use the window of the latest state of that app, else its main window.
+TandemClick exposes 14 MCP tools, the same on the Mac and on Windows and the same through the web bridge. Every tool takes `app` (app name, bundle id or process id from `list_apps`). Most take an optional `window_id`; without it they use the window of the latest state of that app, else its main window.
 
 Every action ends by returning the window's new state, screenshot and accessibility elements, once its effect shows and a loading page has finished. The agent acts on that state directly instead of calling `get_app_state` again. Element indexes are never reused, so several actions sent together can all use indexes from the same state.
 

@@ -1,15 +1,15 @@
 ---
 name: operate-apps
-description: Operate desktop apps on the user's Mac or Windows PC with the ShadowCursor tools (list_apps, get_app_state, click, set_value, select_menu_item and the others) in background windows. Use when the user asks for work in a desktop app, a website in a real browser window, or a check of a GUI, and the ShadowCursor tools are available.
+description: Operate desktop apps on the user's Mac or Windows PC with the TandemClick tools (list_apps, get_app_state, click, set_value, select_menu_item and the others) in background windows. Use when the user asks for work in a desktop app, a website in a real browser window, or a check of a GUI, and the TandemClick tools are available.
 ---
 
-# Operate apps with ShadowCursor
+# Operate apps with TandemClick
 
-ShadowCursor gives you a cursor, keyboard and clipboard of your own on the user's computer. You work in background windows while the user keeps working, and the user sees your cursor with your name on screen. Your input reaches only the app and window you name.
+TandemClick gives you a cursor, keyboard and clipboard of your own on the user's computer. You work in background windows while the user keeps working, and the user sees your cursor with your name on screen. Your input reaches only the app and window you name.
 
 ## Choose the right tool for the task
 
-Use ShadowCursor when the work has to happen in an app's interface: an app without an API or command line, a website that needs a real browser, or a check of how a GUI looks and behaves. When a file, command line or API does the same job directly, such as writing a CSV instead of typing rows into a spreadsheet, prefer that and tell the user.
+Use TandemClick when the work has to happen in an app's interface: an app without an API or command line, a website that needs a real browser, or a check of how a GUI looks and behaves. When a file, command line or API does the same job directly, such as writing a CSV instead of typing rows into a spreadsheet, prefer that and tell the user.
 
 ## Workflow
 
@@ -50,7 +50,7 @@ If a page asks you to prove you are human, stop and ask the user to complete tha
 
 ## Drags
 
-`drag` moves sliders, draws on canvases, selects areas, reorders and resizes inside a window. With `path` it draws a smooth pen stroke, for example a signature. System drags of files, tabs or rich text follow the real mouse, so ShadowCursor cancels them and reports it; use menu commands or the shell instead.
+`drag` moves sliders, draws on canvases, selects areas, reorders and resizes inside a window. With `path` it draws a smooth pen stroke, for example a signature. System drags of files, tabs or rich text follow the real mouse, so TandemClick cancels them and reports it; use menu commands or the shell instead.
 
 ## Limits
 
@@ -67,7 +67,7 @@ If a page asks you to prove you are human, stop and ask the user to complete tha
 
 ## When a call fails
 
-- "ShadowCursor is not running or not connected on the user's computer": ask the user to open ShadowCursor and, for Claude in the browser, to turn on **Claude or ChatGPT online** in its setup.
-- "ShadowCursor trial ended": tell the user the trial is over and that they can choose a plan in the app.
+- "TandemClick is not running or not connected on the user's computer": ask the user to open TandemClick and, for Claude in the browser, to turn on **Claude or ChatGPT online** in its setup.
+- "TandemClick trial ended": tell the user the trial is over and that they can choose a plan in the app.
 - An element index that no longer fits: call `get_app_state` for a fresh state and continue from there.
-- Missing permissions on the Mac: ask the user to allow Accessibility and Screen Recording for ShadowCursor in System Settings > Privacy & Security.
+- Missing permissions on the Mac: ask the user to allow Accessibility and Screen Recording for TandemClick in System Settings > Privacy & Security.

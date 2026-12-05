@@ -1,15 +1,15 @@
 {
-  "name": "shadowcursor",
-  "description": "ShadowCursor's Claude plugin: operate desktop apps with your own cursor, keyboard and clipboard.",
+  "name": "tandemclick",
+  "description": "TandemClick's Claude plugin: operate desktop apps with your own cursor, keyboard and clipboard.",
   "owner": {
-    "name": "ShadowCursor",
-    "email": "hello@shadowcursor.com"
+    "name": "TandemClick",
+    "email": "hello@tandemclick.com"
   },
   "plugins": [
     {
-      "name": "shadowcursor",
-      "source": "./plugins/shadowcursor",
-      "description": "Operate desktop apps on your Mac or Windows PC with ShadowCursor: a skill for its tools plus its web connector."
+      "name": "tandemclick",
+      "source": "./plugins/tandemclick",
+      "description": "Operate desktop apps on your Mac or Windows PC with TandemClick: a skill for its tools plus its web connector."
     }
   ]
 }

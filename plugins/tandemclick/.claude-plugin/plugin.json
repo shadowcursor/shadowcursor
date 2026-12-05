@@ -1,0 +1,19 @@
+{
+  "name": "tandemclick",
+  "displayName": "TandemClick",
+  "version": "1.0.0",
+  "description": "Operate desktop apps on your Mac or Windows PC with your own cursor, keyboard and clipboard, in background windows. A skill for the TandemClick tools plus its web connector.",
+  "author": {
+    "name": "TandemClick",
+    "email": "hello@tandemclick.com",
+    "url": "https://tandemclick.com/"
+  },
+  "homepage": "https://tandemclick.com/",
+  "repository": "https://github.com/tandemclick/tandemclick",
+  "keywords": ["computer-use", "desktop-automation", "macos", "windows", "gui", "accessibility"],
+  "icon": "./logo.png",
+  "documentationUrl": "https://github.com/tandemclick/tandemclick#readme",
+  "supportUrl": "https://github.com/tandemclick/tandemclick/issues",
+  "privacyPolicyUrl": "https://tandemclick.com/privacy/",
+  "termsOfServiceUrl": "https://tandemclick.com/terms/"
+}

@@ -1,14 +1,14 @@
-# ShadowCursor
+# TandemClick (formerly ShadowCursor)
 
-ShadowCursor is a Mac app (Windows version in beta) that gives AI agents their own cursor, keyboard and clipboard, so they operate your apps in background windows, several agents at once. It is a local MCP server for Claude Code, Codex, Cursor, VS Code and any MCP client, and it connects Claude and ChatGPT in the browser through a remote MCP endpoint.
+TandemClick is a Mac app (Windows version in beta) that gives AI agents their own cursor, keyboard and clipboard, so they operate your apps in background windows, several agents at once. It is a local MCP server for Claude Code, Codex, Cursor, VS Code and any MCP client, and it connects Claude and ChatGPT in the browser through a remote MCP endpoint.
 
-[![Real recording: you minimize your note, and behind it four agents are already at work, each with its own cursor](media/demo.gif)](https://shadowcursor.com/media/hero.mp4)
+[![Real recording: you minimize your note, and behind it four agents are already at work, each with its own cursor](media/demo.gif)](https://tandemclick.com/media/hero.mp4)
 
-*Real recording, not a mockup. Four agents work at the same time: one fills a spreadsheet, one adds calendar events, one looks up an article in Safari, one signs a document in Preview. [Watch it as video](https://shadowcursor.com/media/hero.mp4).*
+*Real recording, not a mockup. Four agents work at the same time: one fills a spreadsheet, one adds calendar events, one looks up an article in Safari, one signs a document in Preview. [Watch it as video](https://tandemclick.com/media/hero.mp4).*
 
-**[Download](https://shadowcursor.com/download/)** · 7 days free, no card needed · [shadowcursor.com](https://shadowcursor.com/)
+**[Download](https://tandemclick.com/download/)** · 7 days free, no card needed · [tandemclick.com](https://tandemclick.com/)
 
-This repository holds the documentation, the issue tracker and the listing metadata for ShadowCursor. The app itself is closed source and is downloaded from [shadowcursor.com/download](https://shadowcursor.com/download/).
+This repository holds the documentation, the issue tracker and the listing metadata for TandemClick. The app itself is closed source and is downloaded from [tandemclick.com/download](https://tandemclick.com/download/).
 
 ## What every agent gets
 
@@ -24,44 +24,44 @@ Several agents can work at the same time, each with its own cursor. Input goes t
 
 - **Mac:** macOS 15 Sequoia or later.
 - **Windows (beta):** Windows 10 (version 1903 or later) or Windows 11, x64 or ARM64.
-- An internet connection to start the trial and to check the subscription. ShadowCursor itself runs on your computer.
+- An internet connection to start the trial and to check the subscription. TandemClick itself runs on your computer.
 
 ## Install
 
 **Mac**
 
-1. Download the DMG from [shadowcursor.com/download](https://shadowcursor.com/download/). It is signed and notarized.
-2. Open the DMG, drag ShadowCursor into Applications and open it from there.
-3. Allow the two macOS permissions the setup asks for: Accessibility (to click, type and scroll in apps) and Screen Recording (to see the windows the agent works in). If macOS later asks whether ShadowCursor may bypass the private window picker, choose Allow.
+1. Download the DMG from [tandemclick.com/download](https://tandemclick.com/download/). It is signed and notarized.
+2. Open the DMG, drag TandemClick into Applications and open it from there. Finder shows it as TandemClick; its file is still named `ShadowCursor.app`, the name until December 2026, so that agents set up earlier keep working.
+3. Allow the two macOS permissions the setup asks for: Accessibility (to click, type and scroll in apps) and Screen Recording (to see the windows the agent works in). If macOS later asks whether TandemClick may bypass the private window picker, choose Allow.
 4. Click **Connect automatically** (see below).
 
-With Homebrew: `brew install --cask shadowcursor/tap/shadowcursor`
+With Homebrew: `brew install --cask tandemclick/tap/tandemclick`
 
 **Windows (beta)**
 
-1. Download the ZIP for x64 or ARM from [shadowcursor.com/download](https://shadowcursor.com/download/).
+1. Download the ZIP for x64 or ARM from [tandemclick.com/download](https://tandemclick.com/download/).
 2. Right-click the ZIP, choose "Extract All" and open `shadowcursorw.exe` in the extracted folder. The beta is not code-signed yet, so SmartScreen asks once: click "More info", then "Run anyway".
 3. Choose **Install for me**. No administrator rights are needed, and Windows has no permission switch to grant.
 
-ShadowCursor updates itself from signed update feeds.
+TandemClick updates itself from signed update feeds.
 
 ## Connect your AI
 
-**Automatically.** The setup window finds Claude Code, Claude Desktop, Codex, Cursor and VS Code and adds ShadowCursor to each one it finds with one click. It adds a single MCP server named `shadowcursor` and changes nothing else in their settings; a backup of every changed file is kept. Start a new session of your agent afterwards so it loads the tools.
+**Automatically.** The setup window finds Claude Code, Claude Desktop, Codex, Cursor and VS Code and adds TandemClick to each one it finds with one click. It adds a single MCP server named `tandemclick` (a `shadowcursor` entry from before the rename is updated in place and keeps its name) and changes nothing else in their settings; a backup of every changed file is kept. Start a new session of your agent afterwards so it loads the tools.
 
-**By hand.** For any other client that starts MCP servers over stdio (opencode, Gemini CLI, Zed, GitHub Copilot CLI and others), open ShadowCursor and choose **Set up manually**. It shows the exact command for this computer to paste into your client. [docs/connect.md](docs/connect.md) lists the entry for each client.
+**By hand.** For any other client that starts MCP servers over stdio (opencode, Gemini CLI, Zed, GitHub Copilot CLI and others), open TandemClick and choose **Set up manually**. It shows the exact command for this computer to paste into your client. [docs/connect.md](docs/connect.md) lists the entry for each client.
 
 **Claude and ChatGPT in the browser.** See [the web bridge](#claude-and-chatgpt-in-the-browser) below.
 
-**Claude plugin.** The [ShadowCursor plugin](plugins/shadowcursor) adds a skill that teaches Claude how to work with the tools, plus the web connector. In Claude Code:
+**Claude plugin.** The [TandemClick plugin](plugins/tandemclick) adds a skill that teaches Claude how to work with the tools, plus the web connector. In Claude Code:
 
 ```
-/plugin install shadowcursor --marketplace shadowcursor/shadowcursor
+/plugin install tandemclick --marketplace tandemclick/tandemclick
 ```
 
 Then try a first task in a new session, for example:
 
-> Use ShadowCursor to open the calendar and add a meeting tomorrow at 10.
+> Use TandemClick to open the calendar and add a meeting tomorrow at 10.
 
 ## Tools
 
@@ -86,13 +86,13 @@ Every action returns the window's new state (screenshot and elements), so the ag
 
 ## Claude and ChatGPT in the browser
 
-claude.ai and ChatGPT cannot start local programs, so they connect to the remote MCP endpoint `https://shadowcursor.com/mcp`, which relays to the ShadowCursor app on your computer.
+claude.ai and ChatGPT cannot start local programs, so they connect to the remote MCP endpoint `https://tandemclick.com/mcp`, which relays to the TandemClick app on your computer.
 
-1. In ShadowCursor, open **Claude or ChatGPT online** and turn on web connections. The app shows a connection code (valid 10 minutes, single use).
-2. In Claude, add a custom connector under Customize > Connectors with the URL `https://shadowcursor.com/mcp`. In ChatGPT, add a custom MCP server under Plugins with the same URL and OAuth.
-3. Claude or ChatGPT opens a page on shadowcursor.com. Enter the code there.
+1. In TandemClick, open **Claude or ChatGPT online** and turn on web connections. The app shows a connection code (valid 10 minutes, single use).
+2. In Claude, add a custom connector under Customize > Connectors with the URL `https://tandemclick.com/mcp`. In ChatGPT, add a custom MCP server under Plugins with the same URL and OAuth.
+3. Claude or ChatGPT opens a page on tandemclick.com. Enter the code there.
 
-The app lists each connection with a Disconnect button. Your computer must be on with ShadowCursor running. Tool calls and results pass through shadowcursor.com in memory only and are not stored. Which Claude and ChatGPT plans allow custom connectors, and how it works: [docs/web-bridge.md](docs/web-bridge.md).
+The app lists each connection with a Disconnect button. Your computer must be on with TandemClick running. Tool calls and results pass through tandemclick.com in memory only and are not stored. Which Claude and ChatGPT plans allow custom connectors, and how it works: [docs/web-bridge.md](docs/web-bridge.md).
 
 ## Pricing
 
@@ -100,15 +100,15 @@ The app lists each connection with a Disconnect button. Your computer must be on
 
 ## How it compares
 
-Claude and Codex have their own computer use, and there are good open-source drivers. ShadowCursor is not the only way to let an agent use your apps; this is where it differs. Short version below, sources in [docs/comparison.md](docs/comparison.md).
+Claude and Codex have their own computer use, and there are good open-source drivers. TandemClick is not the only way to let an agent use your apps; this is where it differs. Short version below, sources in [docs/comparison.md](docs/comparison.md).
 
-| | ShadowCursor | Claude computer use | Codex computer use | Cua Driver, Peekaboo |
+| | TandemClick | Claude computer use | Codex computer use | Cua Driver, Peekaboo |
 | --- | --- | --- | --- | --- |
 | Clients | Any MCP client, plus claude.ai and ChatGPT in the browser | Claude Desktop, Cowork, Claude Code CLI | Codex and ChatGPT desktop app | Any MCP client |
 | Background on the Mac | Yes | Desktop and Cowork: yes. Claude Code CLI: hides other apps while it works | Yes | Cua Driver: yes. Peekaboo: some actions need foreground consent |
 | Several agents at once | Yes, each with its own cursor, keyboard and clipboard | Claude Code CLI: one session at a time | Not documented | Cua Driver: own cursor per session, shared keyboard and focus |
 | Own clipboard per agent | Yes | Not documented | Not documented | Cua Driver: no, it writes the system clipboard |
-| Windows | Beta, background windows | Claude Desktop (research preview) | Takes over the pointer and foreground | Cua Driver: yes |
+| Windows | Beta, background windows | Claude Desktop | Takes over the pointer and foreground | Cua Driver: yes |
 | Price | $12.99/month or $69.99/year | Included in Claude plans that offer it | Included in ChatGPT plans that offer it | Free, MIT license |
 
 Where the others are the better choice: built-in computer use needs nothing extra if your plan and client have it; Cua Driver and Peekaboo are free, open source and scriptable; Cua Driver can use inactive Chrome tabs.
@@ -116,7 +116,7 @@ Where the others are the better choice: built-in computer use needs nothing extr
 ## Limits
 
 - Minimized and hidden windows cannot be seen or operated.
-- System drag and drop of files, tabs or text follows the real mouse, so ShadowCursor cancels such drags instead of dropping. Sliders, canvases, selection rectangles and signatures work.
+- System drag and drop of files, tabs or text follows the real mouse, so TandemClick cancels such drags instead of dropping. Sliders, canvases, selection rectangles and signatures work.
 - Hover without a pressed button works in Safari and many native views, not in Chrome or Electron apps.
 - An agent cannot use a background tab of your browser window; it opens a window of its own.
 - When an agent works in the app you are typing in, it waits for your pauses.
@@ -126,16 +126,16 @@ Where the others are the better choice: built-in computer use needs nothing extr
 
 ## Privacy and permissions
 
-ShadowCursor runs locally. An agent sees only the windows it works in, and only the agent you connected sees them. On the Mac it needs Accessibility and Screen Recording, which you grant in System Settings. The app talks to shadowcursor.com for the trial, the subscription and updates, and, only when you turn on web connections, to relay calls from Claude or ChatGPT in the browser. The app has no analytics, tracking or crash reporting. The website sets no cookies and loads nothing from third parties; it only counts page visits and downloads per day and source, with nothing stored about the visitor. Details: [docs/privacy.md](docs/privacy.md) and the [privacy policy](https://shadowcursor.com/privacy/).
+TandemClick runs locally. An agent sees only the windows it works in, and only the agent you connected sees them. On the Mac it needs Accessibility and Screen Recording, which you grant in System Settings. The app talks to tandemclick.com for the trial, the subscription and updates, and, only when you turn on web connections, to relay calls from Claude or ChatGPT in the browser. The app has no analytics, tracking or crash reporting. The website sets no cookies and loads nothing from third parties; it only counts page visits and downloads per day and source, with nothing stored about the visitor. Details: [docs/privacy.md](docs/privacy.md) and the [privacy policy](https://tandemclick.com/privacy/).
 
-An agent with ShadowCursor can do what you can do in your apps. Content on screen can try to steer it (prompt injection), so give it tasks you would hand to an assistant and watch what it does in sensitive apps.
+An agent with TandemClick can do what you can do in your apps. Content on screen can try to steer it (prompt injection), so give it tasks you would hand to an assistant and watch what it does in sensitive apps.
 
 ## Support
 
-- Bugs and feature requests: [open an issue](https://github.com/shadowcursor/shadowcursor/issues/new/choose).
-- Everything else, including billing: hello@shadowcursor.com
+- Bugs and feature requests: [open an issue](https://github.com/tandemclick/tandemclick/issues/new/choose).
+- Everything else, including billing: hello@tandemclick.com
 - Security reports: see [SECURITY.md](SECURITY.md).
 
 ## License
 
-The ShadowCursor app is proprietary software under its [terms](https://shadowcursor.com/terms/). The files in this repository may be used and shared to install, configure, document or list ShadowCursor; see [LICENSE](LICENSE).
+The TandemClick app is proprietary software under its [terms](https://tandemclick.com/terms/). The files in this repository may be used and shared to install, configure, document or list TandemClick; see [LICENSE](LICENSE).

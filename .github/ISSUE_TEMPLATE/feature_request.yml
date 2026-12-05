@@ -1,5 +1,5 @@
 name: Feature request
-description: An app, client or capability ShadowCursor should support.
+description: An app, client or capability TandemClick should support.
 labels: [enhancement]
 body:
   - type: textarea

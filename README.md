@@ -31,11 +31,17 @@ Several agents can work at the same time, each with its own cursor. Input goes t
 **Mac**
 
 1. Download the DMG from [tandemclick.com/download](https://tandemclick.com/download/). It is signed and notarized.
-2. Open the DMG, drag TandemClick into Applications and open it from there. Finder shows it as TandemClick; its file is still named `ShadowCursor.app`, the name until December 2026, so that agents set up earlier keep working.
+2. Open the DMG, drag TandemClick into Applications and open it from there.
 3. Allow the two macOS permissions the setup asks for: Accessibility (to click, type and scroll in apps) and Screen Recording (to see the windows the agent works in). If macOS later asks whether TandemClick may bypass the private window picker, choose Allow.
 4. Click **Connect automatically** (see below).
 
-With Homebrew: `brew install --cask tandemclick/tap/tandemclick`
+With Homebrew (Homebrew 7 asks you to trust a tap before it loads it):
+
+```sh
+brew tap tandemclick/tap
+brew trust tandemclick/tap
+brew install --cask tandemclick
+```
 
 **Windows (beta)**
 
@@ -47,7 +53,7 @@ TandemClick updates itself from signed update feeds.
 
 ## Connect your AI
 
-**Automatically.** The setup window finds Claude Code, Claude Desktop, Codex, Cursor and VS Code and adds TandemClick to each one it finds with one click. It adds a single MCP server named `tandemclick` (a `shadowcursor` entry from before the rename is updated in place and keeps its name) and changes nothing else in their settings; a backup of every changed file is kept. Start a new session of your agent afterwards so it loads the tools.
+**Automatically.** The setup window finds Claude Code, Claude Desktop, Codex, Cursor and VS Code and adds TandemClick to each one it finds with one click. It adds a single MCP server named `tandemclick` (an entry from before the rename, named `shadowcursor`, becomes `tandemclick`) and changes nothing else in their settings; a backup of every changed file is kept. Start a new session of your agent afterwards so it loads the tools.
 
 **By hand.** For any other client that starts MCP servers over stdio (opencode, Gemini CLI, Zed, GitHub Copilot CLI and others), open TandemClick and choose **Set up manually**. It shows the exact command for this computer to paste into your client. [docs/connect.md](docs/connect.md) lists the entry for each client.
 

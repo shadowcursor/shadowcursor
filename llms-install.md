@@ -14,10 +14,10 @@ Do not continue until the user confirms the app is installed and open. Opening t
 
 ## 2. Add the MCP server
 
-Add a stdio server named `tandemclick`. The program paths still carry the former name ShadowCursor; that is correct. With the default install locations:
+Add a stdio server named `tandemclick`. With the default install locations:
 
-- Mac: command `/Applications/ShadowCursor.app/Contents/MacOS/ShadowCursor`, args `["mcp"]`
-- Windows: command `%LOCALAPPDATA%\ShadowCursor\shadowcursor.exe` (expand the variable to the full path), args `["mcp"]`
+- Mac: command `/Applications/TandemClick.app/Contents/MacOS/TandemClick`, args `["mcp"]`
+- Windows: command `%LOCALAPPDATA%\TandemClick\tandemclick-cli.exe` (expand the variable to the full path), args `["mcp"]`
 
 For Cline, in `cline_mcp_settings.json`:
 
@@ -25,7 +25,7 @@ For Cline, in `cline_mcp_settings.json`:
 {
   "mcpServers": {
     "tandemclick": {
-      "command": "/Applications/ShadowCursor.app/Contents/MacOS/ShadowCursor",
+      "command": "/Applications/TandemClick.app/Contents/MacOS/TandemClick",
       "args": ["mcp"]
     }
   }

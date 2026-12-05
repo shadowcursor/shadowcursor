@@ -14,7 +14,7 @@ Open TandemClick. On the Mac, the setup asks for Accessibility and Screen Record
 | Cursor | `~/.cursor/mcp.json` | `%USERPROFILE%\.cursor\mcp.json` |
 | VS Code | user `mcp.json` | user `mcp.json` |
 
-Only the entry named `tandemclick` is added or replaced (an entry from before the rename keeps its name `shadowcursor` and is updated in place, so a client never has two), and the previous version of every changed file is kept as a backup. Start a new session of your agent afterwards so it loads the tools. Clients that are not installed are listed as such; nothing is created for them.
+Only the entry named `tandemclick` is added or replaced (an entry from before the rename, named `shadowcursor`, is renamed, so a client never has two), and the previous version of every changed file is kept as a backup. Start a new session of your agent afterwards so it loads the tools. Clients that are not installed are listed as such; nothing is created for them.
 
 On the Mac, run TandemClick from the Applications folder, not from the opened DMG: a read-only disk image cannot give your agent a lasting path to the server.
 
@@ -22,24 +22,22 @@ On the Mac, run TandemClick from the Applications folder, not from the opened DM
 
 For any client that starts MCP servers over stdio, open TandemClick and choose **Set up manually** (Windows: **Set up by hand**). The app shows the exact command for this computer. With the default install locations it is:
 
-- **Mac:** `/Applications/ShadowCursor.app/Contents/MacOS/ShadowCursor mcp`
-- **Windows:** `%LOCALAPPDATA%\ShadowCursor\shadowcursor.exe mcp`
-
-The file and folder names still read ShadowCursor, the name of TandemClick until December 2026. They stay so that existing setups keep working.
+- **Mac:** `/Applications/TandemClick.app/Contents/MacOS/TandemClick mcp`
+- **Windows:** `%LOCALAPPDATA%\TandemClick\tandemclick-cli.exe mcp`
 
 Use the app's copy if it differs. The entry per client:
 
 **Claude Code** (Terminal):
 
 ```sh
-claude mcp add --scope user tandemclick -- /Applications/ShadowCursor.app/Contents/MacOS/ShadowCursor mcp
+claude mcp add --scope user tandemclick -- /Applications/TandemClick.app/Contents/MacOS/TandemClick mcp
 ```
 
 **Codex** (`~/.codex/config.toml`):
 
 ```toml
 [mcp_servers.tandemclick]
-command = "/Applications/ShadowCursor.app/Contents/MacOS/ShadowCursor"
+command = "/Applications/TandemClick.app/Contents/MacOS/TandemClick"
 args = ["mcp"]
 ```
 
@@ -49,7 +47,7 @@ args = ["mcp"]
 {
   "mcpServers": {
     "tandemclick": {
-      "command": "/Applications/ShadowCursor.app/Contents/MacOS/ShadowCursor",
+      "command": "/Applications/TandemClick.app/Contents/MacOS/TandemClick",
       "args": ["mcp"]
     }
   }
@@ -63,7 +61,7 @@ args = ["mcp"]
   "servers": {
     "tandemclick": {
       "type": "stdio",
-      "command": "/Applications/ShadowCursor.app/Contents/MacOS/ShadowCursor",
+      "command": "/Applications/TandemClick.app/Contents/MacOS/TandemClick",
       "args": ["mcp"]
     }
   }
